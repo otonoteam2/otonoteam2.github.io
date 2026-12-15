@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🟣 Otono French — Reading (SAM)</title>
+  <style>
+    :root{
+      --bg1:#2b0a3d; --bg2:#7a0036;
+      --card:#0f0b18cc; --card2:#120c22e6;
+      --text:#f4efff; --muted:#c9b9ff;
+      --accent:#b000ff; --accent2:#ff1b6a;
+      --good:#19ff9a; --warn:#ffd166; --bad:#ff4d6d;
+      --line:rgba(255,255,255,.12);
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:var(--sans); color:var(--text);
+      background:
+        radial-gradient(1000px 700px at 15% 10%, rgba(176,0,255,.22), transparent 60%),
+        radial-gradient(900px 650px at 80% 20%, rgba(255,27,106,.18), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:22px;}
+    .topbar{
+      display:flex; gap:14px; align-items:center; justify-content:space-between;
+      padding:14px 16px; border:1px solid var(--line); border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      box-shadow:var(--shadow);
+      position:sticky; top:14px; z-index:20; backdrop-filter: blur(10px);
+    }
+    .brand{display:flex; flex-direction:column; gap:2px}
+    .brand h1{margin:0; font-size:16px; letter-spacing:.3px}
+    .brand .sub{font-size:12px; color:var(--muted)}
+    .pill{
+      padding:8px 10px; border-radius:999px; border:1px solid var(--line);
+      background:rgba(0,0,0,.25); font-family:var(--mono); font-size:12px;
+      display:flex; gap:10px; align-items:center;
+    }
+    .pill strong{color:#fff}
+    .btn{
+      border:1px solid var(--line); background:rgba(0,0,0,.25);
+      color:var(--text); padding:10px 12px; border-radius:14px; cursor:pointer;
+      transition:.15s transform, .15s background, .15s border;
+      font-weight:600;
+    }
+    .btn:hover{transform:translateY(-1px); background:rgba(0,0,0,.33); border-color:rgba(255,255,255,.22)}
+    .btn.primary{
+      background:linear-gradient(135deg, rgba(176,0,255,.55), rgba(255,27,106,.45));
+      border-color:rgba(255,255,255,.22);
+    }
+    .btn.danger{background:rgba(255,77,109,.18); border-color:rgba(255,77,109,.35)}
+    .grid{display:grid; grid-template-columns: 1.1fr .9fr; gap:16px; margin-top:16px;}
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr} .topbar{position:static} }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 16px; border-bottom:1px solid var(--line);
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), transparent);
+    }
+    .card .hd h2{margin:0; font-size:14px}
+    .card .hd .meta{font-size:12px; color:var(--muted); line-height:1.25}
+    .card .bd{padding:16px}
+    label{display:block; font-size:12px; color:var(--muted); margin:10px 0 6px}
+
+    input[type="text"], input[type="number"], textarea, select{
+      width:100%; border:1px solid var(--line); background:rgba(0,0,0,.25);
+      color:var(--text); padding:10px 12px; border-radius:14px; outline:none;
+      font-family:var(--sans);
+    }
+    textarea{min-height:90px; resize:vertical}
+
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .row > div{flex:1 1 180px}
+
+    .note{
+      font-size:12px; color:var(--muted); line-height:1.4;
+      padding:10px 12px; border-radius:14px; border:1px dashed rgba(255,255,255,.18);
+      background:rgba(0,0,0,.18);
+    }
+    .badge{
+      font-family:var(--mono); font-size:12px; padding:6px 10px; border-radius:999px;
+      border:1px solid var(--line); background:rgba(0,0,0,.20);
+      display:inline-flex; align-items:center; gap:6px;
+    }
+    .badge.good{border-color:rgba(25,255,154,.35); background:rgba(25,255,154,.12)}
+    .badge.warn{border-color:rgba(255,209,102,.35); background:rgba(255,209,102,.12)}
+    .badge.bad{border-color:rgba(255,77,109,.35); background:rgba(255,77,109,.12)}
+    .divider{height:1px; background:var(--line); margin:14px 0}
+    .passage{
+      padding:12px 14px; border:1px solid var(--line); border-radius:16px;
+      background:rgba(0,0,0,.22); line-height:1.5;
+    }
+    .q{
+      margin-top:14px; padding:12px 14px; border:1px solid var(--line);
+      border-radius:16px; background:rgba(0,0,0,.20);
+    }
+    .q h3{margin:0 0 8px; font-size:13px}
+    .opts{display:grid; gap:8px; margin-top:8px}
+    .opt{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 10px; border-radius:14px; border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.03);
+      cursor:pointer;
+    }
+    .opt input{margin-top:3px}
+    .kpi{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+    @media (max-width: 980px){ .kpi{grid-template-columns:repeat(2,1fr)} }
+    .kpi .box{
+      border:1px solid var(--line); border-radius:16px; padding:10px 12px;
+      background:rgba(0,0,0,.22);
+    }
+    .kpi .box .t{font-size:12px; color:var(--muted)}
+    .kpi .box .v{font-size:18px; font-weight:800; margin-top:4px}
+    .small{font-size:12px; color:var(--muted)}
+    .tabs{display:flex; gap:8px; flex-wrap:wrap}
+    .tab{padding:10px 12px; border-radius:14px; border:1px solid var(--line); background:rgba(0,0,0,.22); cursor:pointer; font-weight:700}
+    .tab.active{background:linear-gradient(135deg, rgba(176,0,255,.35), rgba(255,27,106,.22)); border-color:rgba(255,255,255,.22)}
+    .resultsList{display:grid; gap:10px}
+    .attempt{
+      border:1px solid var(--line); border-radius:16px; padding:12px 14px;
+      background:rgba(0,0,0,.20);
+    }
+    .attempt .top{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
+    .attempt .top strong{font-family:var(--mono)}
+    .attempt .meta{font-size:12px; color:var(--muted); margin-top:6px; line-height:1.4}
+    .copy{font-family:var(--mono); font-size:12px; white-space:pre-wrap; word-break:break-word}
+    .hide{display:none !important}
+
+    /* Candidate number 4 squares */
+    .digitRow{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+    .digitRow .digit{
+      width:52px; text-align:center; font-family:var(--mono);
+      font-size:18px; font-weight:900; padding:12px 0;
+      border-radius:14px; border:1px solid var(--line);
+      background:rgba(0,0,0,.25); color:var(--text);
+      outline:none;
+    }
+    .digitRow .hint{font-size:12px; color:var(--muted)}
+    .miniRow{display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end}
+    .miniRow > *{flex:1 1 160px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <h1>🟣 Otono French — Paper 3 • Reading • Sample Assessment Material • Sample set 2 • Higher Tier</h1>
+        <div class="sub">
+          Auto marking • 2 F + 2 H passages × 20 + 1 translation × 20 = 100 • Centre:
+          <strong id="centreTop">50709</strong>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end">
+        <div class="pill">
+          <span>⏱️ Timer:</span>
+          <strong id="timerText">--:--</strong>
+        </div>
+        <button class="btn" id="btnResults">Results</button>
+        <button class="btn primary" id="btnHome">Test</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Left: main -->
+      <div class="card" id="panelHome">
+        <div class="hd">
+          <div>
+            <h2>Candidate setup</h2>
+            <div class="meta">No dictionary • No translator • Answer from the text • Auto marking for written answers uses keywords (not perfect).</div>
+          </div>
+          <span class="badge" id="statusBadge">Ready</span>
+        </div>
+
+        <div class="bd" id="homeBody">
+          <div class="miniRow">
+            <div>
+              <label>Centre number</label>
+              <input type="text" id="centreNo" value="50709" disabled />
+              <div class="small" style="margin-top:6px">
+                Default is <strong>50709</strong>. You can change it (optional) with the button.
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap">
+              <button class="btn" id="btnEditCentre">Customise centre</button>
+              <button class="btn" id="btnResetCentre">Reset centre</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div>
+            <label>Candidate number (required, 4 digits)</label>
+            <div class="digitRow" aria-label="Candidate number 4 digits">
+              <input class="digit" id="candD1" inputmode="numeric" maxlength="1" />
+              <input class="digit" id="candD2" inputmode="numeric" maxlength="1" />
+              <input class="digit" id="candD3" inputmode="numeric" maxlength="1" />
+              <input class="digit" id="candD4" inputmode="numeric" maxlength="1" />
+              <span class="hint">Digits only • auto-advance</span>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:6px">
+            <div>
+              <label>Candidate surname (optional)</label>
+              <input type="text" id="candSurname" placeholder="Surname" />
+            </div>
+            <div>
+              <label>Candidate forename(s) (optional)</label>
+              <input type="text" id="candForenames" placeholder="Forename(s)" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="note">
+            <strong>How the random paper works (SAM set 2):</strong><br/>
+            • The system selects <strong>2 easier and 2 harder random passages</strong> (each worth <strong>20</strong>) and <strong>1 random translation</strong> (worth <strong>20</strong>).<br/>
+            • You’ll get a mix of <strong>MCQ</strong>, <strong>P/N/P+N</strong>, <strong>True/False/Not mentioned</strong>, <strong>A/B/both</strong>, <strong>gap fill</strong>, <strong>multiple selection</strong> (maximum five), <strong>matching</strong>, <strong>ordering</strong> and <strong>written answers</strong>.<br/>
+            • Some passages include <strong>questions answered in French</strong> (you must answer in French).<br/>
+            • Written + translation answers are marked by <strong>independent meaning units</strong> with alternative wording and whole-mark partial credit (so write clear, direct answers).<br/>
+            • Your attempt is saved to this browser using <strong>localStorage</strong>.
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row">
+            <div>
+              <label>Time allowed</label>
+              <select id="timeAllowed">
+                <option value="75" selected>75 minutes (recommended)</option>
+                <option value="60">60 minutes</option>
+                <option value="45">45 minutes</option>
+              </select>
+            </div>
+            <div>
+              <label>Question order</label>
+              <select id="shuffleMode">
+                <option value="shuffleAll">Shuffle questions (harder)</option>
+                <option value="keepOrder" selected>Keep original order</option>
+              </select>
+            </div>
+            <div>
+              <label>On timer end</label>
+              <select id="autoSubmit">
+                <option value="yes" selected>Auto-submit</option>
+                <option value="no">Do not auto-submit</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Target grade (optional)</label>
+              <select id="targetGrade">
+                <option value="" selected>Not specified</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap">
+            <button class="btn primary" id="btnStart">Start Random Paper</button>
+            <button class="btn" id="btnPreview">Preview Random Selection</button>
+          </div>
+
+          <div id="previewBox" class="note hide" style="margin-top:12px"></div>
+        </div>
+
+        <!-- Test body -->
+        <div class="bd hide" id="testBody">
+          <div class="kpi">
+            <div class="box"><div class="t">Candidate</div><div class="v" id="kpiCandidate">—</div></div>
+            <div class="box"><div class="t">Selected passages</div><div class="v" id="kpiPassages">—</div></div>
+            <div class="box"><div class="t">Translation</div><div class="v" id="kpiTranslation">—</div></div>
+            <div class="box"><div class="t">Max score</div><div class="v">100</div></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="note">
+            <strong>Instructions reminder:</strong>
+            No dictionary. Do not copy from outside. Base answers on the passage. For written answers, include the key idea(s) clearly.
+          </div>
+
+          <div id="paper"></div>
+
+          <div class="divider"></div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <button class="btn primary" id="btnSubmit">Submit & Auto-Mark</button>
+            <button class="btn" id="btnReset">Reset (new random paper)</button>
+          </div>
+
+          <div id="markingBox" class="hide" style="margin-top:14px"></div>
+        </div>
+      </div>
+
+      <!-- Right: results / help -->
+      <div class="card" id="panelSide">
+        <div class="hd">
+          <div>
+            <h2 id="sideTitle">Otono grading</h2>
+            <div class="meta" id="sideMeta">Score → Default grade + Dynamic grade + Pass/Merit/Distinction.</div>
+          </div>
+        </div>
+
+        <div class="bd" id="sideBody">
+          <div class="note">
+            <strong>Pass/Merit/Distinction</strong><br/>
+            PASS: 66+<br/>
+            MERIT: 80+<br/>
+            DISTINCTION: 90+<br/>
+          </div>
+          <div class="divider"></div>
+          <div class="note">
+            <strong>Default Higher Tier grades (5–9 + bonus 10)</strong><br/>
+            10: 100 (bonus)<br/>
+            9: 90–99<br/>
+            8: 80–89<br/>
+            7: 70–79<br/>
+            6: 60–69<br/>
+            5: 50–59<br/>
+            4: 40–49 (safety net)<br/>
+            U: 0–39
+          </div>
+          <div class="divider"></div>
+          <div class="note">
+            <strong>Dynamic grade boundaries</strong><br/>
+            Time adjustment (60+ raw marks): 25% or less: 0; over 25–40%: −3; over 40–60%: −2; over 60–80%: −1; over 80%: 0.<br/>
+            Target: none/5/6: 0; 7: +1; 8: +2; 9: +3.<br/>
+            Adjustments apply to grades 5–9 only. The default grade is always shown separately.
+          </div>
+          <div class="divider"></div>
+          <div class="small">
+            Tip: results are stored locally on this device/browser only. If you clear site data, they disappear.
+          </div>
+        </div>
+
+        <!-- Results panel -->
+        <div class="bd hide" id="resultsBody">
+          <div class="tabs">
+            <div class="tab active" id="tabAll">All attempts</div>
+            <div class="tab" id="tabCandidate">By candidate</div>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <div>
+              <label>Filter candidate number (4 digits)</label>
+              <input type="text" id="filterCandidate" placeholder="e.g. 1105" inputmode="numeric" />
+            </div>
+            <div>
+              <label>Actions</label>
+              <div style="display:flex; gap:10px; flex-wrap:wrap">
+                <button class="btn" id="btnExport">Export JSON</button>
+                <button class="btn danger" id="btnClear">Clear stored results</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="resultsList" id="resultsList"></div>
+
+          <div id="exportBox" class="note hide" style="margin-top:12px">
+            <div><strong>Exported JSON</strong> (copy/save it):</div>
+            <div class="divider"></div>
+            <div class="copy" id="exportText"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ==================== OTONO FRENCH • SAM SET 2 ====================
+   All questions are original to this fictional assessment. One mark
+   per independent detail unless expressly specified. F/H = difficulty.
+=================================================================== */
+const A = s => s.split("|");
+const unit = (label, alternatives, opts={}) => ({label,sets:[A(alternatives)],...opts});
+const andUnit = (label, sets, opts={}) => ({label,sets:sets.map(A),...opts});
+const field = (label, alternatives, opts={}) => ({label, units:[unit(label,alternatives,opts)]});
+const pair = (label, ...units) => ({label,units});
+const C = (ref,prompt,correct,wrong,marks=1) => ({type:"choice",ref,prompt,marks,options:[correct,...wrong],correct});
+const AB = (ref,a,b,correct) => ({type:"ab",ref,prompt:"Which statement is correct?",statements:[a,b],options:["Statement A only","Statement B only","Both statements"],correct:["Statement A only","Statement B only","Both statements"][correct],marks:2});
+const M = (ref,prompt,correct,wrong) => ({type:"multi",ref,prompt,options:[...correct,...wrong],correct,marks:correct.length});
+const match = (ref,prompt,rows,options,type="match") => ({type,ref,prompt,rows:rows.map(([label,correct])=>({label,correct})),options,marks:rows.length});
+const TF = (ref,rows) => match(ref,"For each statement, choose True, False or Not mentioned.",rows,["True","False","Not mentioned"],"tfnm");
+const PN = (ref,rows) => match(ref,"Choose Positive (P), Negative (N) or Both (P+N) for each opinion.",rows,["Positive (P)","Negative (N)","Both (P+N)"],"pn");
+const F = (ref,prompt,fields) => ({type:"gap",ref,prompt,fields,marks:fields.reduce((s,f)=>s+f.units.length,0)});
+const W = (ref,prompt,fields,lang="English") => ({type:"written",ref,prompt,fields,lang,marks:fields.reduce((s,f)=>s+f.units.length,0)});
+const p = (id,title,location,paras,vocab,questions) => ({id,title,location,paras,vocab,questions:questions.map((q,i)=>({...q,id:id+"-"+(i+1)})).sort((a,b)=>Number(a.ref.split("–").at(-1))-Number(b.ref.split("–").at(-1)))});
+const PASSAGES = [
+p("F1-WP1","L'incident légendaire de Lantau","Lantau, Hong Kong",[
+"En 2018, la famille passe trois jours en vacances sur l'île de Lantau, à Hong Kong. Elle fait du glamping, une forme de camping confortable.",
+"Le troisième jour, Guillaume reste assez longtemps dans la salle de bains. Jessica pense qu'il prend une douche et lui demande si c'est vrai.",
+"Guillaume lui répond très fort : « POOP ! Pourquoi tu crois que je prends une douche ?! » Jessica est surprise. Personne ne s'attend à une telle réponse.",
+"Plus tard, Luke trouve cette histoire très drôle. Guillaume préfère qu'on change de sujet. Ce moment inattendu devient finalement le début de la série William Poops, avec le titre « Original Lantau Poop »."
+],"le glamping = comfortable camping • s'attendre à = to expect • inattendu = unexpected",[
+C("1","When does the holiday take place?","2018",["2016","2020","2023"]),
+F("1–2","Complete the information in English.",[field("Island:","lantau|lantau island"),field("Number of days on holiday:","3|three"),field("Day of the incident:","3|third|third day|day three|day 3")]),
+AB("2","Guillaume spends some time in the bathroom.","Jessica thinks he is having a shower.",2),
+M("3","Select the THREE true statements.",["Guillaume replies loudly.","Jessica is surprised.","The reply is unexpected."],["Guillaume is silent.","Jessica expects the reply.","Luke asks the question."]),
+TF("1–3",[["The family is staying in a hotel.","False"],["The passage gives the exact time of the incident.","Not mentioned"],["The incident happens on the last day of the trip.","True"]]),
+PN("4",[["Luke's view of the story","Positive (P)"],["Guillaume's view of continuing the conversation","Negative (N)"]]),
+W("4","Give two details about the importance of the incident.",[field("What did it start?","william poops series|guillaume poops series|series|series of stories|stories|first william poops"),field("What title did it receive?","original lantau poop|the original lantau poop|original|lantau poop")]),
+W("2–3","En français. Give four details in French.",[field("Where is Guillaume?","salle de bains|salle de bain|toilettes|wc"),field("What does Jessica think he is doing?","prend une douche|prendre une douche|se douche|se doucher|douche"),field("How does he respond?","tres fort|fort|crie|en criant"),field("How does Jessica react?","surprise|surpris|etonnée|etonne|stupéfaite")],"French")
+]),
+p("F2-WP2","Les toilettes occupées","Otono Mansion",[
+"Dimanche matin, les cousins se retrouvent dans la salle principale du manoir Otono. Luke apporte un jeu de cartes et Red lit un livre de français. Guillaume arrive à onze heures.",
+"Guillaume veut utiliser les toilettes près de la salle principale, mais elles sont occupées. Gary lui conseille d'aller au premier étage, où il y a une autre salle de bains.",
+"Au premier étage, Guillaume trouve la porte des toilettes libre. Il remarque pourtant qu'il n'y a plus de papier. Il demande à Gary d'en apporter, puis ferme la porte.",
+"Vingt minutes plus tard, Guillaume rejoint les autres cousins. Luke propose un titre pour cette nouvelle histoire. Jessica lui demande de parler plutôt du déjeuner. Guillaume est d'accord avec elle."
+],"occupé = occupied • pourtant = however • rejoindre = to join",[
+C("1","On which day does the story happen?","Sunday",["Saturday","Monday","Friday"]),
+match("1","Match each person to the detail.",[["Luke","Brings a card game"],["Red","Reads a French book"],["Guillaume","Arrives at eleven"]],["Brings a card game","Reads a French book","Arrives at eleven","Prepares lunch"]),
+AB("2","The nearest toilets are occupied.","Gary recommends going to the first floor.",2),
+F("3","Complete the sentences in English.",[field("Floor where the door is free:","first|1|first floor|floor 1"),field("What is missing?","paper|toilet paper|toilet roll|loo roll|toilet tissue"),field("Who does he ask to bring it?","gary")]),
+M("3–4","Select the THREE true statements.",["Guillaume closes the door.","He rejoins the cousins.","Luke suggests a title."],["The first-floor toilets are occupied.","Red supplies the paper.","Jessica wants to talk about the story."]),
+TF("4",[["Guillaume returns twenty minutes later.","True"],["The passage states what lunch will be.","Not mentioned"],["Guillaume disagrees with Jessica.","False"]]),
+W("4","Answer in English.",[field("What does Luke suggest?","title|name|new story title"),field("What does Jessica prefer to discuss?","lunch|meal"),field("How does Guillaume react?","agrees|agrees with jessica|supports jessica|agrees with her")]),
+W("1–2","En français. Answer in French.",[field("Where do the cousins meet?","salle principale|salon|grand salon|salle de sejour"),field("Who gives Guillaume advice?","gary")],"French")
+]),
+p("F3","Les robes de Luke","Otono Mansion",[
+"Luke possède plusieurs vêtements dans sa chambre au manoir Otono. Il a deux robes, quelques jupes et plusieurs pantalons. En général, il porte un pantalon avec un sweat violet.",
+"En hiver, il porte rarement une robe. Il trouve les pantalons pratiques pour sortir quand il fait froid. En été, il porte parfois une robe ou une jupe pour s'amuser.",
+"Samedi, Jessica lui propose de ranger ses vêtements. Luke met les robes dans son armoire et les pantalons dans un tiroir. Il garde son sweat préféré sur une chaise.",
+"Luke aime pouvoir choisir ses vêtements lui-même. Jessica trouve son rangement efficace, mais elle lui conseille de ne pas laisser le sweat sur la chaise."
+],"posséder = to own • rarement = rarely • armoire = wardrobe • tiroir = drawer • ranger = to tidy",[
+C("1","Where are the clothes kept?","In Luke's bedroom",["In the kitchen","In the garage","In Jessica's bedroom"]),
+F("1","Complete the outfit details in English.",[field("Number of dresses:","2|two"),field("Usual legwear:","trousers|pants|a pair of trousers"),field("Colour of the sweatshirt:","purple|violet")]),
+TF("2",[["Luke rarely wears dresses in winter.","True"],["Luke never wears skirts in summer.","False"],["His favourite colour for a dress is mentioned.","Not mentioned"]]),
+AB("2","Luke thinks trousers are practical in cold weather.","He sometimes wears a skirt or dress in summer.",2),
+match("3","Match each item to where Luke puts it.",[["Dresses","Wardrobe"],["Trousers","Drawer"],["Favourite sweatshirt","Chair"]],["Wardrobe","Drawer","Chair","Bed"]),
+M("3–4","Select the FOUR true statements.",["Jessica suggests tidying.","Luke likes choosing his own clothes.","Jessica finds his organisation effective.","Jessica advises him to move the sweatshirt."],["Luke throws his clothes away.","Jessica chooses every outfit.","Luke puts the sweatshirt in the drawer."]),
+W("2","Answer in English.",[field("Why does he wear trousers in winter?","practical|convenient|suitable|useful|good for cold weather|practical in the cold"),field("Why does he sometimes wear a dress in summer?","fun|for fun|to have fun|for amusement|enjoyment")]),
+W("4","En français. How does Jessica describe his organisation? And what does she advise him not to leave on the chair?",[field("Opinion:","efficace|bon|bonne|bien organise"),field("Item:","sweat|sweat shirt|pull")],"French")
+]),
+p("F4","Les vingt et une ceintures","Otono Mansion",[
+"Grandpa Belt possède une grande collection de ceintures. Dans le manoir Otono, il les place sur une étagère. Il en avait dix-huit avant 2023, mais il en a vingt et une maintenant.",
+"Les ceintures sont rangées en trois rangées de sept. Certaines sont noires et d'autres sont marron. Grandpa Belt préfère les ceintures en cuir parce qu'il les trouve solides.",
+"Un après-midi, Luke décide de compter toute la collection. Jessica lui apporte une feuille de papier et un crayon pour noter le total. Grandpa Belt rit, car il connaît déjà la réponse.",
+"Luke pense que la collection est impressionnante, mais qu'elle prend beaucoup de place. Grandpa Belt, lui, ne veut pas acheter une nouvelle étagère."
+],"une étagère = shelf • une rangée = row • cuir = leather • solide = sturdy",[
+C("1","What does Grandpa Belt collect?","Belts",["Shoes","Hats","Bags"]),
+F("1–2","Complete the collection details in English.",[field("Number before 2023:","18|eighteen"),field("Current number:","21|twenty one"),field("Number of rows:","3|three"),field("Belts per row:","7|seven")]),
+AB("2","There are black belts.","All belts are brown.",0),
+W("2","Give two details about Grandpa Belt's preference.",[field("Material:","leather"),field("Reason:","strong|sturdy|durable|hard wearing|robust|solid|last a long time")]),
+match("3","Match each person to their action.",[["Luke","Counts the belts"],["Jessica","Brings paper and a pencil"],["Grandpa Belt","Laughs"]],["Counts the belts","Brings paper and a pencil","Laughs","Buys another belt"]),
+TF("3",[["Grandpa Belt already knows the total.","True"],["Luke counts the collection in the morning.","False"],["Jessica uses a purple pencil.","Not mentioned"]]),
+PN("4",[["Luke's opinion of the collection","Both (P+N)"],["Grandpa Belt's attitude to buying another shelf","Negative (N)"]]),
+W("4","Give three details in English.",[field("Luke's positive opinion:","impressive|impressed|amazing|remarkable"),field("Luke's criticism:","takes up a lot of space|takes up space|too much space|occupies a lot of room|uses lots of space|space"),field("What does Grandpa Belt not want to buy?","new shelf|another shelf|shelf|shelving",{allowNeg:true})])
+]),
+p("F5-WP3","Le mauvais ascenseur","79C, Hong Kong",[
+"Pendant les vacances de Noël, la famille séjourne dans son appartement 79C à Hong Kong. L'appartement possède quatre chambres et deux suites.",
+"Un matin, Guillaume trouve les salles de bains occupées. Il décide d'aller aux toilettes du club privé de la résidence, au septième étage. Pour y arriver, il doit changer d'ascenseur au sixième étage.",
+"Guillaume appuie par erreur sur le bouton du soixante-septième étage. Quand les portes s'ouvrent, il comprend son erreur. Il reprend l'ascenseur jusqu'au sixième étage.",
+"Après son retour, Luke trouve l'histoire amusante. Jessica pense que les ascenseurs sont compliqués. Gary propose de préparer un petit plan pour les visiteurs."
+],"séjourner = to stay • appuyer sur = to press • par erreur = by mistake • résidence = residential building",[
+C("1","During which holiday is the family in Hong Kong?","Christmas",["Easter","Summer","Half-term"]),
+F("1–2","Complete the information in English.",[field("Bedrooms:","4|four"),field("Suites:","2|two"),field("Clubhouse toilets floor:","7|seven|seventh"),field("Floor where he must change lifts:","6|six|sixth")]),
+AB("2","The bathrooms are occupied.","Guillaume decides to stay in 79C.",0),
+M("3","Select the THREE true statements.",["He presses the wrong button.","He reaches floor 67.","He returns to floor 6."],["He walks down the stairs.","He reaches floor 79 by mistake.","Luke goes with him."]),
+TF("3",[["Guillaume realises his mistake when the doors open.","True"],["Guillaume takes the stairs instead.","False"],["The make of the lift is given.","Not mentioned"]]),
+PN("4",[["Luke's view of the story","Positive (P)"],["Jessica's view of the lifts","Negative (N)"]]),
+W("4","What does Gary suggest and who is it for?",[field("Suggestion:","map|plan|diagram|guide"),field("For:","visitors|guests|people visiting")]),
+W("2–3","En français. Answer in French.",[field("Why does Guillaume leave the apartment?","salles de bains occupees|toilettes occupees|elles sont occupees|occupees|occupe"),field("Which floor does he select by mistake?","67|67e|soixante sept|soixante septieme|67eme"),field("What does he take to go back down?","ascenseur")],"French")
+]),
+p("F6","L'encre noire de Luke","Otono Mansion",[
+"Luke prépare sa trousse pour le lendemain. Il possède deux stylos noirs effaçables, un stylo noir à bille, deux stylos bleus effaçables et un stylo multicolore.",
+"Il aime surtout l'encre noire. Il garde les stylos bleus pour décorer ses notes, mais il utilise un stylo noir pour écrire ses réponses pendant les examens.",
+"Dans sa chambre, Luke a aussi une bouteille de son encre noire préférée. Il ne met jamais la bouteille dans sa trousse. Il a peur qu'elle s'ouvre dans son sac.",
+"Red lui rappelle qu'il faut également prendre une règle et deux crayons. Luke vérifie sa trousse et remercie Red. Jessica trouve toute cette préparation un peu excessive, mais utile."
+],"une trousse = pencil case • effaçable = erasable • à bille = ballpoint • excessive = excessive",[
+C("1","What is Luke preparing?","His pencil case",["His suitcase","His lunch","His bedroom"]),
+F("1","Complete the quantities in English.",[field("Erasable black pens:","2|two"),field("Black ballpoint pens:","1|one"),field("Erasable blue pens:","2|two"),field("Multicolour pens:","1|one")]),
+AB("2","Luke prefers blue ink.","Luke uses a black pen for exam answers.",1),
+match("2","Match each pen colour to its use.",[["Black","Writing exam answers"],["Blue","Decorating notes"]],["Writing exam answers","Decorating notes","Writing on clothes"]),
+TF("3",[["The ink bottle is kept in his bedroom.","True"],["He carries the bottle in his pencil case.","False"],["The passage states the bottle's volume.","Not mentioned"]]),
+W("3","Why does Luke not carry the bottle in his pencil case?",[field("What might happen to it?","open|opens|leak|spill|come open|break open"),field("Where might this happen?","bag|school bag|backpack|rucksack")]),
+M("4","Select the FOUR true statements.",["Red reminds Luke to bring a ruler.","Red reminds Luke to bring two pencils.","Luke thanks Red.","Jessica finds the preparation useful."],["Luke refuses the advice.","Jessica thinks it is completely useless.","Red takes Luke's pen."]),
+W("4","En français. What is Jessica's mixed opinion? Give both sides.",[field("Negative:","excessive|excessif|un peu excessive|trop"),field("Positive:","utile|pratique")],"French")
+]),
+p("F7-WP4","Un restaurant mystérieux","Hong Kong",[
+"Samedi soir, Grandpa Belt invite la famille dans un petit restaurant à Hong Kong. Il se trouve au troisième étage d'un vieux bâtiment. Il est connu pour ses nouilles épicées.",
+"Guillaume commande des nouilles, Jessica choisit du riz avec des légumes et Luke prend un dessert. Grandpa Belt commande trois plats différents parce qu'il a très faim.",
+"Après le repas, Guillaume cherche les toilettes, mais il ne voit aucun panneau. Un employé lui explique qu'elles se trouvent près de la cuisine, derrière une porte bleue.",
+"Guillaume revient vingt minutes plus tard. Jessica trouve le restaurant excellent, mais elle critique le manque de panneaux. Grandpa Belt souhaite y retourner la semaine suivante."
+],"épicé = spicy • aucun = not any • derrière = behind • le manque de = lack of",[
+C("1","When does the family visit the restaurant?","Saturday evening",["Saturday morning","Sunday morning","Monday evening"]),
+F("1","Complete the description in English.",[field("Floor:","3|three|third|third floor"),field("Type of building:","old|old building"),field("Speciality:","spicy noodles|hot noodles|noodles")]),
+match("2","Match each person to their food choice.",[["Guillaume","Noodles"],["Jessica","Rice and vegetables"],["Luke","Dessert"],["Grandpa Belt","Three dishes"]],["Noodles","Rice and vegetables","Dessert","Three dishes"]),
+AB("3","Guillaume cannot see any signs.","An employee gives him directions.",2),
+F("3","Complete the location of the toilets in English.",[field("Near the:","kitchen"),field("Door colour:","blue")]),
+M("4","Select the THREE true statements.",["Guillaume returns twenty minutes later.","Jessica criticises the lack of signs.","Grandpa Belt wants to return."],["He returns in two hours.","Jessica dislikes everything about the restaurant.","Grandpa Belt refuses to return."]),
+PN("4",[["Jessica's view of the restaurant","Both (P+N)"],["Grandpa Belt's attitude to returning","Positive (P)"]]),
+W("2–4","Answer in English.",[field("Why does Grandpa Belt order three dishes?","hungry|very hungry|starving"),field("When does he want to return?","following week|next week|week after|a week later"),field("What does Jessica criticise?","lack of signs|no signs|not enough signs|missing signs|absence of signs",{allowNeg:true})])
+]),
+p("H1-WP5","Une base de données controversée","Otono Mansion",[
+"Luke a décidé de créer une base de données pour classer ses histoires de Guillaume. Il travaille sur un ordinateur dans la salle principale du manoir Otono. Son programme permet d'enregistrer les dates, les lieux et les titres de chaque événement.",
+"Bien que Red trouve le projet amusant, il préférerait consacrer son temps aux mathématiques et au français. OWing suggère d'utiliser du rouge et du violet pour améliorer l'apparence du programme. Jessica propose une fonction permettant de supprimer des informations.",
+"Le dimanche après-midi, Luke présente son travail à Gary. Il avait passé trois heures sur le projet samedi et deux heures dimanche. Gary est impressionné par ses compétences informatiques, mais estime qu'il aurait pu choisir un sujet plus utile.",
+"Lorsque Guillaume découvre le programme, il refuse que ses histoires soient publiées sur Internet. Luke accepte sa demande et décide de garder son projet privé. Jessica se réjouit de cette décision."
+],"classer = to organise • consacrer = to devote • supprimer = to delete • se réjouir = to be pleased",[
+C("1","Where does Luke work?","In the main lounge",["In the garage","In the cafeteria","In Hong Kong"]),
+M("1","Select the THREE kinds of information recorded.",["Dates","Locations","Titles"],["Passwords","Prices","Telephone numbers"]),
+match("2","Match each person to their suggestion or preference.",[["Red","Studying maths and French"],["OWing","Using red and purple"],["Jessica","Adding a deletion function"]],["Studying maths and French","Using red and purple","Adding a deletion function","Buying another computer"]),
+F("3","Complete the time information in English.",[field("Hours on Saturday:","3|three"),field("Hours on Sunday:","2|two"),field("Total hours:","5|five")]),
+PN("2–3",[["Red's reaction to the project","Both (P+N)"],["Gary's overall opinion","Both (P+N)"]]),
+AB("3","Gary admires Luke's computing skills.","Gary thinks the topic is particularly useful.",0),
+W("4","Give four details about the ending in English.",[field("Where does Guillaume not want the stories published?","internet|online|web|website"),field("What is Luke's response?","accepts|agrees|agrees to his request|respects his request"),field("What kind of project does it become?","private|personal|private project|not public",{allowNeg:true}),field("How does Jessica react?","pleased|happy|glad|satisfied|delighted|approves")]),
+W("2","En français. Which two subjects would Red prefer to study?",[pair("Both subjects",unit("Maths","maths|mathématiques"),unit("French","français|le francais"))],"French")
+]),
+p("H2","La passion de Red pour les mathématiques","Otono Mansion",[
+"Red aime particulièrement les mathématiques. Pendant les vacances d'été après ses examens de GCSE, il s'est mis à apprendre le calcul intégral. Il avait déjà étudié quelques notions de dérivation, mais l'intégration était nouvelle pour lui.",
+"Au manoir Otono, il explique à Luke qu'il attend avec impatience les prochains cours de Mme Walsh, qui enseignera l'intégration. Bien que M. Bent soit très drôle, Red préfère les cours de Mme Walsh à cause du sujet qu'elle va enseigner.",
+"Luke, quant à lui, adore la trigonométrie. Il répète souvent les règles de SOHCAHTOA et voudrait comprendre pourquoi Red préfère le calcul intégral. Jessica avoue qu'elle n'aime pas beaucoup les maths, même si elle a de bons résultats dans cette matière.",
+"Le dimanche, Red prépare une fiche de révision dans la salle principale. Il décide de travailler pendant une heure, puis de retrouver ses cousins pour le déjeuner. Il pense qu'il est important de faire des pauses."
+],"la dérivation = differentiation • le calcul intégral = integration • avouer = to admit • une fiche = revision sheet",[
+C("1","Which new topic did Red begin learning during the summer?","Integration",["Trigonometry","Geometry","Statistics"]),
+TF("1–2",[["Red had studied some differentiation before integration.","True"],["The passage gives the name of his old maths textbook.","Not mentioned"],["Mrs Walsh will teach integration.","True"]]),
+AB("2","Red thinks Mr Bent is funny.","Red prefers Mrs Walsh's lessons because of the topic she will teach.",2),
+match("3","Match each person to their view.",[["Luke","Loves trigonometry"],["Jessica","Dislikes maths despite good results"],["Red","Prefers integration"]],["Loves trigonometry","Dislikes maths despite good results","Prefers integration","Prefers biology"]),
+M("2–3","Select the FOUR true statements.",["Red looks forward to Mrs Walsh's lessons.","Luke often repeats the SOHCAHTOA rules.","Jessica gets good results in maths.","Luke wonders why Red prefers integration."],["Red thinks Mr Bent is boring.","Jessica says maths is her favourite.","Luke dislikes trigonometry."]),
+F("4","Complete the information in English.",[field("Day he revises:","sunday"),field("Length of the study session:","one hour|1 hour|60 minutes|an hour"),field("Meal with his cousins:","lunch")]),
+W("4","En français. Answer in French.",[field("Where does Red revise?","salle principale|salon|grand salon|salle de sejour"),field("What does he think is important?","pauses|faire des pauses|se reposer")],"French"),
+W("3","What does Jessica admit about maths?",[field("Her attitude:","dislikes maths|does not like maths|doesn't like maths|not keen on maths|not like|dislikes|does not like|hates maths",{allowNeg:true}),field("Her results:","good results|good grades|does well|good marks|gets good results")])
+]),
+p("H3-WP6","Le budget de Guillaume","Otono Mansion",[
+"Guillaume utilise toujours son ancien iPhone 7. Chaque fois qu'il faut remplacer la protection de son écran, il le fait lui-même. Au lieu de jeter les protections usagées, il les conserve dans une boîte afin de suivre ses dépenses.",
+"Un samedi, Luke décide de préparer un tableau pour organiser les histoires de Guillaume. Il y inscrit une date et un lieu pour chaque incident. En voyant les deux collections de notes sur la table, il suppose à tort qu'elles concernent toutes William Poops.",
+"Guillaume explique que son propre registre est consacré au budget de son téléphone. Il veut savoir combien de protections il a utilisées et combien elles lui ont coûté. Luke reconnaît qu'il a confondu les deux documents.",
+"Jessica suggère de placer chaque registre dans un dossier différent. Elle propose un dossier gris pour Guillaume et un dossier violet pour Luke. Guillaume trouve cette idée pratique, à condition que le dossier violet ne soit pas publié en ligne."
+],"usagé = used • suivre ses dépenses = track spending • à tort = mistakenly • à condition que = provided that",[
+C("1","Which phone does Guillaume still use?","iPhone 7",["iPhone 15","iPhone 12","iPhone 18"]),
+AB("1","Guillaume changes his own screen protectors.","He throws away each used protector.",0),
+F("1–2","Complete the information in English.",[field("Where he keeps used protectors:","box|container"),field("Day Luke makes the table:","saturday"),field("Detail recorded by Luke besides the date:","location|place|where|venue")]),
+M("2–3","Select the FOUR true statements.",["Luke records a date for each incident.","He notices two collections of notes.","Guillaume's register concerns his phone budget.","Luke admits mixing up the two documents."],["Luke changes the screen protectors.","Both documents are about the same topic.","Guillaume has thrown his records away."]),
+W("3","What TWO things does Guillaume want to know?",[field("Quantity:","how many protectors|number of screen protectors|number of protectors|how many|quantity|number"),field("Money:","how much they cost|cost|price|total cost|spending|money spent")]),
+TF("4",[["Jessica suggests separating the registers.","True"],["The grey folder is for Luke.","False"],["The text tells us how much the folders cost.","Not mentioned"]]),
+W("4","Give the following details in English.",[field("Guillaume's folder colour:","grey|gray"),field("Luke's folder colour:","purple|violet"),field("Guillaume's condition:","not published online|not online|does not publish online|no publication online|no online publication|keep it offline|keep private|not posted online",{allowNeg:true})]),
+W("1","En français. Who changes the screen protector? What does he do with used protectors?",[field("Who:","guillaume|william|lui meme|il le fait lui meme"),field("What:","les conserve|les garde|conserve|garde|met dans une boite")],"French")
+]),
+p("H4","Cinq matières au lycée","Otono Mansion",[
+"Au manoir Otono, Red raconte à Luke, OWing et Jessica comment il a rencontré Adam au lycée. Adam était arrivé dans son cours de français le lundi. Le mardi, Red l'avait retrouvé en cours de maths, puis le jeudi en maths approfondies.",
+"Au début, Luke suppose qu'Adam suit quatre matières. Red lui explique qu'il en étudie en fait cinq : les mathématiques, les maths approfondies, la physique, la biologie et le français. Adam adore ces matières, mais il n'a pas choisi la chimie.",
+"OWing admire sa motivation, même s'il se demande comment Adam trouvera suffisamment de temps pour tout réviser. Jessica, qui a terminé ses trois A levels en 2026, pense qu'un emploi du temps bien organisé est indispensable.",
+"Luke propose une sixième matière imaginaire, les « maths encore plus approfondies ». Red éclate de rire. Tous savent que cette matière n'existe pas vraiment au lycée, mais Luke veut inventer un sujet pour le prochain quiz."
+],"maths approfondies = Further Maths • suffisamment = enough • indispensable = essential • éclater de rire = burst out laughing",[
+C("1","In which lesson did Red first meet Adam?","French",["Physics","Maths","Biology"]),
+match("1","Match the day to the lesson.",[["Monday","French"],["Tuesday","Maths"],["Thursday","Further Maths"]],["French","Maths","Further Maths","Biology"]),
+AB("2","Luke initially thinks Adam takes four subjects.","Adam actually takes five subjects.",2),
+M("2","Select the FIVE subjects Adam studies.",["Maths","Further Maths","Physics","Biology","French"],["Chemistry","History","Design"]),
+TF("2–3",[["Adam has chosen Chemistry.","False"],["Jessica completed three A levels in 2026.","True"],["Adam's GCSE grades are given.","Not mentioned"]]),
+PN("3",[["OWing's reaction to Adam's workload","Both (P+N)"]]),
+W("3","What does Jessica think is essential?",[field("What:","well organised timetable|organised timetable|good timetable|organised schedule|good organisation|time management|well planned timetable")]),
+W("4","Give four details in English.",[field("Who suggests a sixth subject?","luke"),field("What subject does he suggest?","further further maths|even further maths|further further mathematics|maths even more advanced|more advanced maths"),field("Red's reaction:","laughs|laughs out loud|bursts out laughing|laughing"),field("What is Luke planning to prepare?","quiz|next quiz|topic for the next quiz")])
+]),
+p("H5-WP7","Guillaume à dix mille mètres","Otono Airways, OT116",[
+"La famille se rend à Hong Kong à bord du vol OT116, un Airbus A380 d'Otono Airways. Guillaume s'est installé près du couloir, tandis que Luke a choisi une place près de la fenêtre. Red se réjouit de voyager pendant la nuit.",
+"Deux heures après le décollage, Guillaume remarque une longue file d'attente devant les toilettes. Il préférerait éviter de passer trop de temps debout. Plutôt que de faire la queue, il retourne à sa place et commence à regarder un film.",
+"Une heure plus tard, Luke lui indique que les toilettes sont désormais libres. Guillaume quitte son siège. Luke imagine alors un titre pour cette nouvelle histoire, mais Red lui rappelle que les autres passagers souhaitent se reposer.",
+"À l'arrivée, Guillaume déclare que le vol était particulièrement confortable grâce à l'espace pour les jambes et à la qualité du repas. Il regrette néanmoins le temps d'attente devant les toilettes. Gary demande à Luke de respecter les autres et de trouver un autre sujet de conversation."
+],"couloir = aisle • décollage = take-off • désormais = from now on • néanmoins = nevertheless",[
+C("1","Which aircraft operates the flight?","Airbus A380",["Boeing 777","Airbus A350","Boeing 787"]),
+F("1–2","Complete the facts in English.",[field("Destination:","hong kong"),field("Guillaume's seat position:","aisle|aisle seat|near aisle"),field("Luke's seat position:","window|window seat|near window"),field("Hours after take-off when Guillaume sees the queue:","2|two")]),
+AB("2","Guillaume would prefer to avoid standing for too long.","He chooses to wait in the queue.",0),
+M("2–3","Select the FOUR true statements.",["There is a long queue.","Guillaume watches a film.","Luke later says the toilets are free.","Red reminds Luke that other passengers want to rest."],["The queue disappears immediately.","Guillaume stands in the queue.","Red encourages Luke to shout the story."]),
+match("2–3","Put these events in chronological order.",[["First","Guillaume notices the queue"],["Second","Guillaume watches a film"],["Third","Luke announces the toilets are free"]],["Guillaume watches a film","Luke announces the toilets are free","Guillaume notices the queue"],"order"),
+PN("4",[["Guillaume's overall opinion of the flight","Both (P+N)"]]),
+W("4","Give three details in English.",[field("Positive feature 1 (seat):","legroom|leg room|space for legs|room for his legs|space for his legs"),field("Positive feature 2 (food):","quality of meal|good meal|food quality|meal|food|good food"),field("Negative feature:","waiting time|queue|wait for toilets|long wait|waiting|toilet queue")]),
+W("4","En français. What does Gary ask Luke to do?",[field("Action concerning other people:","respecter les autres|respecte les autres|respecter|respecter les passagers"),field("Conversation:","trouver un autre sujet|changer de sujet|parler d autre chose|autre sujet")],"French")
+]),
+p("H6","Du 65G au 79C","Hong Kong",[
+"Avant 2023, la famille louait un appartement appelé 65G à Hong Kong. Il mesurait environ huit cent quatre-vingts pieds carrés et possédait trois chambres, une suite et un balcon. La famille appréciait la vue depuis le balcon, mais trouvait l'espace assez limité.",
+"En 2026, elle a acheté un nouvel appartement, le 79C. Il est beaucoup plus grand : il mesure mille neuf cent trente-cinq pieds carrés. Il possède quatre chambres et deux suites. Il n'a pas de balcon, mais les grandes fenêtres du salon offrent une vue sur la mer.",
+"Gary et Ivy veulent acheter deux canapés, une table pour au moins huit personnes et un piano électrique. Luke préférerait garder le deuxième canapé près de la fenêtre afin que les cousins puissent admirer la vue.",
+"Jessica reconnaît que le nouvel appartement est plus spacieux, bien qu'elle préfère vivre à un étage moins élevé. Pour Red, le meilleur endroit reste le manoir Otono au Royaume-Uni, parce qu'il s'agit de la résidence principale de la famille."
+],"louer = to rent • pied carré = square foot • spacieux = spacious • élevé = high",[
+C("1","What was the family's arrangement at 65G?","They rented it",["They owned it","They stayed in a hotel","They shared it with a landlord"]),
+F("1–2","Complete the comparison in English.",[field("65G: bedrooms","3|three"),field("65G: suites","1|one"),field("79C: bedrooms","4|four"),field("79C: suites","2|two")]),
+AB("1–2","65G had a balcony.","79C has a balcony.",0),
+M("2–3","Select the FIVE true statements.",["The new apartment is larger.","The family bought 79C in 2026.","Its living room windows offer a sea view.","Gary and Ivy want two sofas.","They want a table for at least eight people."],["79C is smaller than 65G.","They want a table for two.","They plan to remove the windows."]),
+W("3","Answer in English.",[field("Which instrument do Gary and Ivy want?","electric piano|electronic piano|digital piano|keyboard"),field("Where would Luke put the second sofa?","near the window|by the window|next to the window|window"),field("Why?","admire the view|enjoy the view|look at the view|see the view|view|sea view")]),
+PN("4",[["Jessica's overall opinion of the new apartment","Both (P+N)"]]),
+W("4","Give three details in English.",[field("Jessica's positive opinion:","more spacious|bigger|larger|more space|spacious"),field("What does Jessica prefer?","lower floor|lower floors|less high floor|lower level|not so high",{allowNeg:true}),field("Why does Red prefer the mansion?","main home|main residence|primary residence|family home|main house")]),
+W("2","En français. Where is the sea view visible from?",[field("Location:","salon|fenetres du salon|grandes fenetres|salle de sejour")],"French")
+]),
+p("H7-WP8","La cérémonie des récompenses","Otono Mansion",[
+"Luke décide d'organiser une petite cérémonie humoristique dans la salle principale du manoir Otono. Il prépare des cartes rouges et violettes, sur lesquelles il écrit les titres de ses histoires préférées. Il voudrait récompenser l'originalité des titres plutôt que les incidents eux-mêmes.",
+"OWing propose de créer un trophée en carton. Red accepte de préparer une courte introduction en français, à condition que la cérémonie ne dure pas plus de quinze minutes. Jessica, qui aime les activités artistiques, offre de décorer les cartes.",
+"Lorsque Guillaume apprend ce que les cousins préparent, il explique qu'il ne souhaite pas être le centre de l'attention. Gary suggère donc de modifier le programme. Les cousins pourront présenter des titres imaginaires, sans raconter les histoires personnelles de Guillaume.",
+"Luke accepte cette solution. La cérémonie a finalement lieu après le déjeuner et dure dix minutes. Les participants apprécient surtout les jeux de mots. Guillaume remercie les cousins d'avoir respecté son choix. Luke décide que l'année prochaine, il organisera plutôt un concours de titres amusants sur la vie au manoir."
+],"récompenser = to reward • carton = cardboard • jeux de mots = wordplay • plutôt = rather",[
+C("1","Where will the ceremony take place?","Main lounge of the mansion",["Airport lounge","Grandpa Belt's apartment","School hall"]),
+F("1","Complete the preparations in English.",[field("First card colour:","red"),field("Second card colour:","purple|violet")]),
+AB("1","Luke wants to reward original titles.","Luke wants to reward the actual incidents rather than the titles.",0),
+match("2","Match each cousin to their contribution.",[["OWing","Cardboard trophy"],["Red","French introduction"],["Jessica","Decorates the cards"]],["Cardboard trophy","French introduction","Decorates the cards","Provides a meal"]),
+W("2–3","Answer in English.",[field("Red's maximum duration:","15 minutes|fifteen minutes|15|fifteen|quarter of an hour"),field("Why does Guillaume object?","does not want to be centre of attention|not want attention|doesn't want attention|centre of attention|center of attention|does not want to be the focus|not be the focus",{allowNeg:true})]),
+W("3–4","Give the following eight details in English. One mark per answer.",[
+field("Who suggests modifying the programme?","gary"),
+field("What sort of titles can the cousins present?","imaginary|invented|fictional|made up"),
+field("What must they not tell?","personal stories|guillaume s stories|william s stories|private stories|personal incidents",{allowNeg:true}),
+field("Luke's response to the change:","accepts|agrees|accepts the solution|agrees to change"),
+field("When does the ceremony happen?","after lunch|after the meal"),
+field("Actual duration:","10 minutes|ten minutes|10|ten"),
+field("What do participants particularly enjoy?","wordplay|word play|puns|plays on words|word games"),
+field("What does Guillaume do at the end?","thanks|thanks his cousins|thanks the cousins|expresses gratitude")
+]),
+W("4","En français. What does Luke plan for next year?",[field("Type of event:","concours|competition"),field("Topic:","titres amusants|titres droles|vie au manoir|titres sur la vie au manoir")],"French")
+])
+];
+
+/* Independent translation meaning units. Each earns one whole mark.
+   Alternatives may contain full phrases; groups joined by AND require both.
+   The sample is also used in integrity tests. */
+const T = (id,title,sentences) => ({id,title,questions:sentences.map(([prompt,model,units],i)=>({id:id+"-"+(i+1),type:"translation",prompt,model,marks:units.length,fields:[pair("French translation",...units)]}))});
+const tr=(label,alternatives)=>unit(label,alternatives,{allowNeg:true});
+const ta=(label,...sets)=>andUnit(label,sets,{allowNeg:true});
+const TRANSLATIONS = [
+T("T1","La famille à Hong Kong",[
+["William is in Hong Kong.","Guillaume est à Hong Kong.",[
+tr("William","guillaume|william"),ta("Is in Hong Kong","est|se trouve|séjourne|habite","à hong kong|en hong kong|hong kong")]],
+["Luke has a new purple bag.","Luke a un nouveau sac violet.",[
+ta("Luke has","luke","a|possède|dispose"),ta("New bag","sac|cartable","nouveau|neuf|nouvelle|neuve"),tr("Purple","violet|violette|pourpre|mauve")]],
+["Jessica does not like his idea.","Jessica n'aime pas son idée.",[
+tr("Jessica","jessica"),tr("Does not like","n aime pas|ne l aime pas|n apprécie pas|ne supporte pas|déteste|n est pas fan de|n aime guère"),tr("His idea","son idée|l idée de luke|cette idée")]],
+["Yesterday, William waited for twenty minutes in the lounge.","Hier, Guillaume a attendu vingt minutes dans le salon.",[
+tr("Yesterday","hier"),tr("William","guillaume|william"),tr("Waited (past)","a attendu|attendait|a patienté|patientait"),tr("Twenty minutes","vingt minutes|20 minutes|min 20|20 min"),tr("In the lounge","dans le salon|au salon|dans la salle principale|dans la salle de séjour")]],
+["Next year, the family will return to Hong Kong because they like their new apartment.","L'année prochaine, la famille retournera à Hong Kong parce qu'elle aime son nouvel appartement.",[
+tr("Next year","l année prochaine|année prochaine|l an prochain|an prochain"),tr("The family","la famille|sa famille"),tr("Will return","retournera|reviendra|retourneront|reviendront|va retourner|va revenir|vont revenir|vont retourner"),tr("Hong Kong","hong kong"),tr("Because","parce que|parce qu|car|puisque|puisqu"),tr("Like","aime|aiment|apprécie|apprécient|adore|adorent"),ta("Their new apartment","appartement|logement","nouvel|nouveau|neuf|nouvelle","son|leur|leurs")]]
+]),
+T("T2","Les vêtements et les ceintures",[
+["Luke wears trousers.","Luke porte un pantalon.",[tr("Luke","luke"),ta("Wears trousers","porte|met|s habille","pantalon|pantalons")]],
+["Grandpa Belt has twenty-one belts.","Grandpa Belt possède vingt et une ceintures.",[tr("Grandpa Belt","grandpa belt|grand père belt|papi belt|grand pere belt"),tr("Has","a|possède|dispose"),ta("Twenty-one belts","vingt et une|vingt et un|21","ceinture|ceintures")]],
+["Jessica does not like the colour red.","Jessica n'aime pas la couleur rouge.",[tr("Jessica","jessica"),tr("Does not like","n aime pas|n apprécie pas|déteste|n est pas fan de"),tr("Red colour","rouge")]],
+["On Saturday, Luke put his purple sweatshirt on a chair.","Samedi, Luke a mis son sweat violet sur une chaise.",[tr("Saturday","samedi"),tr("Luke","luke"),tr("Put (past)","a mis|a posé|a placé|avait mis|avait posé"),ta("His purple sweatshirt","sweat|pull|sweat shirt","violet|pourpre|mauve"),tr("On a chair","sur une chaise|sur la chaise")]],
+["In winter, Grandpa Belt prefers to stay at home because it is very cold outside.","En hiver, Grandpa Belt préfère rester à la maison parce qu'il fait très froid dehors.",[tr("In winter","en hiver|pendant l hiver|l hiver"),tr("Grandpa Belt","grandpa belt|grand père belt|papi belt"),tr("Prefers","préfère|aime mieux"),tr("Stay at home","rester à la maison|rester chez lui|rester chez soi|rester à domicile"),tr("Because","parce que|parce qu|car|puisqu"),tr("Very cold","très froid|extrêmement froid|vraiment froid"),tr("Outside","dehors|à l extérieur")]]
+]),
+T("T3","Les études de Red",[
+["Red likes maths.","Red aime les maths.",[tr("Red","red"),ta("Likes maths","aime|adore|apprécie","maths|mathématiques")]],
+["Luke studies French every day.","Luke étudie le français tous les jours.",[tr("Luke","luke"),ta("Studies French","étudie|apprend|travaille|révise","français"),tr("Every day","tous les jours|chaque jour|quotidiennement")]],
+["Jessica is not interested in biology.","Jessica ne s'intéresse pas à la biologie.",[tr("Jessica","jessica"),tr("Is not interested","ne s intéresse pas|n est pas intéressée|n est pas interessee|n aime pas|ne l intéresse pas"),tr("Biology","biologie")]],
+["Last summer, Red learned a new topic at home.","L'été dernier, Red a appris un nouveau sujet à la maison.",[tr("Last summer","l été dernier|été dernier|pendant l été dernier"),tr("Red","red"),tr("Learned (past)","a appris|a étudié|étudiait|avait appris"),ta("New topic","nouveau|nouvelle|neuf","sujet|chapitre|thème|notion"),tr("At home","à la maison|chez lui|chez soi|à domicile")]],
+["Tomorrow, Red will revise for one hour with Luke before they have lunch together.","Demain, Red révisera pendant une heure avec Luke avant qu'ils déjeunent ensemble.",[tr("Tomorrow","demain"),tr("Red","red"),tr("Will revise","révisera|va réviser|étudiera|va étudier|travaillera|va travailler"),tr("For one hour","une heure|1 heure|60 minutes|soixante minutes"),tr("With Luke","avec luke"),tr("Before","avant|avant que|avant qu"),ta("Have lunch together","déjeuner|déjeunent|déjeuneront|prendre le déjeuner|prennent le déjeuner","ensemble")]]
+]),
+T("T4","Un voyage avec Otono Airways",[
+["The plane is comfortable.","L'avion est confortable.",[tr("The plane","avion|appareil"),tr("Is comfortable","est confortable|est agréable|est très confortable")]],
+["William has a window seat.","Guillaume a une place près de la fenêtre.",[tr("William","guillaume|william"),ta("Has a seat","a|occupe|dispose","place|siège"),tr("Window position","près de la fenêtre|côté fenêtre|à côté de la fenêtre|hublot|près du hublot")]],
+["Luke does not want to sleep.","Luke ne veut pas dormir.",[tr("Luke","luke"),tr("Does not want","ne veut pas|n a pas envie de|ne souhaite pas|ne désire pas"),tr("Sleep","dormir|s endormir")]],
+["Yesterday, Jessica watched a film for two hours on the plane.","Hier, Jessica a regardé un film pendant deux heures dans l'avion.",[tr("Yesterday","hier"),tr("Jessica","jessica"),tr("Watched a film (past)","a regardé un film|a vu un film|regardait un film"),tr("Two hours","deux heures|2 heures|120 minutes"),tr("On the plane","dans l avion|à bord de l avion|en avion")]],
+["Next month, the family will travel to Hong Kong because they want to visit Grandpa Belt.","Le mois prochain, la famille ira à Hong Kong parce qu'elle veut rendre visite à Grandpa Belt.",[tr("Next month","le mois prochain|mois prochain"),tr("Family","la famille|sa famille"),tr("Will travel","ira|voyagera|va aller|va voyager|se rendra|va se rendre|partira|va partir"),tr("Hong Kong","hong kong"),tr("Because","parce que|parce qu|car|puisqu"),tr("Want to visit","veut rendre visite|veulent rendre visite|souhaite rendre visite|souhaitent rendre visite|désire rendre visite|veut visiter|veulent visiter|souhaite visiter|veut voir|veulent voir"),tr("Grandpa Belt","grandpa belt|grand père belt|papi belt")]]
+])
+];
+
+
+/* -----------------------------
+   Utilities
+--------------------------------*/
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+function nowISO(){ return new Date().toISOString(); }
+
+const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe").replace(/æ/g,"ae").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+const tokens=s=>norm(s).split(" ").filter(Boolean);
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function hasPassage(selection, id){
+  return !!selection?.passages?.some(p => p.id === id);
+}
+
+function pickRandom(arr, n){
+  return shuffle(arr).slice(0, n);
+}
+
+function escapeHtml(str){
+  return (str ?? "").toString()
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+function near(a,b){
+  if(a===b)return true;
+  // Do not fuzzy-match short words, numbers, or polarity words.
+  if(Math.min(a.length,b.length)<5||/\d/.test(a+b)||Math.abs(a.length-b.length)>1)return false;
+  if(a.length===b.length){
+    const diff=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])diff.push(i);
+    return diff.length===1||(diff.length===2&&diff[1]===diff[0]+1&&a[diff[0]]===b[diff[1]]&&a[diff[1]]===b[diff[0]]);
+  }
+  if(a.length>b.length)[a,b]=[b,a];
+  let i=0,j=0,skipped=false;
+  while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;}else{if(skipped)return false;skipped=true;j++;}}
+  return true;
+}
+function spans(text,phrase,fuzzy=true){
+  const a=tokens(text),b=tokens(phrase),out=[];
+  if(!b.length)return out;
+  for(let i=0;i<=a.length-b.length;i++){
+    if(b.every((t,j)=>t===a[i+j]||(fuzzy&&near(t,a[i+j]))))
+      out.push({start:i,end:i+b.length,exact:b.every((t,j)=>t===a[i+j])});
+  }return out;
+}
+function negativeText(s){return /\b(?:not|no|never|neither|nobody|nothing|without|doesn t|don t|didn t|isn t|wasn t|can t|cannot|won t|n|ne|pas|jamais|aucun|aucune|sans)\b/.test(norm(s));}
+function localNegative(a,span){
+  const before=a.slice(Math.max(0,span.start-3),span.start),after=a.slice(span.end,span.end+3);
+  return before.some(x=>["not","never","no","ne","n","sans","aucun","aucune"].includes(x)) ||
+    (before.some(x=>x==="ne"||x==="n")&&after.some(x=>["pas","jamais","plus","guere"].includes(x)));
+}
+function modelForUnit(u){return u.sets.map(a=>a[0]).join(" + ");}
+function gradeUnit(text,u,translation=false){
+  const input=String(text??"").trim();
+  if(!norm(input))return {label:u.label,hit:false,expected:modelForUnit(u),alternatives:u.sets,reason:"Blank"};
+  let a=tokens(input), matchParts=[];
+  // Explicit negatives in direct positive reading answers need review, even if a noun is present.
+  if(!translation&&!u.allowNeg&&negativeText(input))return {label:u.label,hit:false,expected:modelForUnit(u),alternatives:u.sets,reason:"Possible contradiction — review"};
+  if(!translation&&/\b(?:or|ou)\b/.test(norm(input))&&!u.sets.some(set=>set.some(x=>/\b(or|ou)\b/.test(norm(x)))))return {label:u.label,hit:false,expected:modelForUnit(u),alternatives:u.sets,reason:"Multiple possible answers — review"};
+  for(const set of u.sets){
+    let best=null;
+    for(const phrase of set){
+      const isNegativeLabel=/does not|is not|not want|not interested/i.test(u.label);
+      const localGuard=translation&&!isNegativeLabel&&/(?:^|\s)(?:is |has|wears|likes|studies|prefers|like$|will |waited|learned|watched|put |want to|stay at|have lunch)/i.test(u.label);
+      for(const span of spans(input,phrase)){
+        if(localGuard&&localNegative(a,span))continue;
+        if(!best||span.exact&&!best.exact)best={phrase,...span};
+      }
+    }
+    if(!best)return {label:u.label,hit:false,expected:modelForUnit(u),alternatives:u.sets,reason:"Not confidently recognised"};
+    matchParts.push(best);
+  }
+  return {label:u.label,hit:true,expected:modelForUnit(u),alternatives:u.sets,reason:matchParts.some(x=>!x.exact)?"Accepted with spelling tolerance":"Recognised"};
+}
+function markQuestion(q,answer){
+  const res={qid:q.id,type:q.type,prompt:q.prompt,ref:q.ref??"",max:q.marks,score:0,items:[],answer:answer??null,model:q.model??null,reviewable:["written","gap","translation"].includes(q.type)};
+  if(q.type==="choice"||q.type==="ab"){
+    res.score=answer===q.correct?q.marks:0;
+    res.items=[{label:q.type==="ab"?"Statement choice":"Selection",expected:q.correct,given:answer||"Blank",hit:res.score===q.marks,points:q.marks}];
+  }else if(q.type==="multi"){
+    const chosen=Array.isArray(answer)?[...new Set(answer)]:[];
+    const valid=chosen.length<=q.marks&&chosen.every(v=>q.options.includes(v));
+    res.score=valid?chosen.filter(v=>q.correct.includes(v)).length:0;
+    res.items=q.correct.map(v=>({label:"True statement",expected:v,hit:valid&&chosen.includes(v),points:1}));
+    res.incorrect=chosen.filter(v=>!q.correct.includes(v));
+    if(!valid)res.invalidSelection=true;
+  }else if(q.rows){
+    res.items=q.rows.map((r,i)=>({label:r.label,expected:r.correct,given:answer?.[i]||"Blank",hit:answer?.[i]===r.correct,points:1}));
+    res.score=res.items.filter(x=>x.hit).length;
+  }else{
+    res.items=q.fields.flatMap((f,i)=>f.units.map(u=>({...gradeUnit(answer?.[i],u,q.type==="translation"),field:f.label,given:answer?.[i]||"Blank",points:1})));
+    res.score=res.items.filter(x=>x.hit).length;
+  }
+  res.needsReview=res.reviewable&&res.score<res.max&&Array.isArray(answer)&&answer.some(x=>String(x??"").trim());
+  return res;
+}
+const DEFAULT_BOUNDARIES=Object.freeze([{grade:"10",boundary:100},{grade:"9",boundary:90},{grade:"8",boundary:80},{grade:"7",boundary:70},{grade:"6",boundary:60},{grade:"5",boundary:50},{grade:"4",boundary:40},{grade:"U",boundary:0}]);
+function calculateGrades(score,elapsedMs,allowedMin,target){
+  score=Math.max(0,Math.min(100,Math.round(Number(score)||0)));
+  const ratio=allowedMin>0?Math.max(0,elapsedMs)/(allowedMin*60000):null;
+  const timeAdjustment=score<60||ratio===null||ratio<=.25||ratio>.8?0:ratio<=.4?-3:ratio<=.6?-2:-1;
+  const targetAdjustment=["5","6","7","8","9"].includes(String(target))?Math.max(0,Number(target)-6):0;
+  const adj=timeAdjustment+targetAdjustment;
+  const boundaries=DEFAULT_BOUNDARIES.map(b=>({...b,dynamic:["5","6","7","8","9"].includes(b.grade)?b.boundary+adj:b.boundary}));
+  return {defaultGrade:boundaries.find(b=>score>=b.boundary).grade,dynamicGrade:boundaries.find(b=>score>=b.dynamic).grade,boundaries,ratio,timeAdjustment,targetAdjustment,adjustment:adj};
+}
+function validateBanks(){
+  const ids=new Set();
+  if(PASSAGES.length!==14||PASSAGES.filter(p=>p.id.startsWith("F")).length!==7||PASSAGES.filter(p=>p.id.startsWith("H")).length!==7)throw Error("Passage bank count");
+  for(const s of [...PASSAGES,...TRANSLATIONS]){
+    if(s.questions.reduce((sum,q)=>sum+q.marks,0)!==20)throw Error("Incorrect total: "+s.id);
+    for(const q of s.questions){
+      if(ids.has(q.id)||!Number.isInteger(q.marks)||q.marks<1||q.marks>8)throw Error("Invalid question: "+q.id);
+      ids.add(q.id);
+      if(q.type==="multi"&&(q.correct.length>5||q.correct.length!==q.marks||q.correct.some(x=>!q.options.includes(x))))throw Error("Invalid multi-select: "+q.id);
+      if(q.type==="choice"||q.type==="ab"){if(!q.options.includes(q.correct))throw Error("Invalid choice: "+q.id);}
+      if(q.rows&&q.rows.some(r=>!q.options.includes(r.correct)))throw Error("Invalid matching: "+q.id);
+      if(q.fields&&q.fields.reduce((n,f)=>n+f.units.length,0)!==q.marks)throw Error("Invalid fields: "+q.id);
+    }
+  }
+}
+validateBanks();
+
+function passMeritDistinction(score){
+  if(score >= 90) return "DISTINCTION";
+  if(score >= 80) return "MERIT";
+  if(score >= 66) return "PASS";
+  return "FAIL";
+}
+
+function badgeForScore(score){
+  if(score === 100) return ["badge good","💯 BONUS GRADE 10"];
+  if(score >= 90) return ["badge good","🏆 Excellent"];
+  if(score >= 80) return ["badge good","⭐ Très bien"];
+  if(score >= 66) return ["badge warn","✅ OK"];
+  return ["badge bad","❌ Mal"];
+}
+
+/* -----------------------------
+   Local storage
+--------------------------------*/
+const STORE_KEY = "otonoFrenchReadingSAM_williamPoops_set2_originalUI_v2";
+
+function loadResults(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); }
+  catch(e){ return []; }
+}
+function saveResults(list){
+  localStorage.setItem(STORE_KEY, JSON.stringify(list));
+}
+function addResult(attempt){
+  const list = loadResults();
+  list.unshift(attempt);
+  saveResults(list);
+}
+
+/* -----------------------------
+   App state
+--------------------------------*/
+let state = {
+  mode: "home",
+  timer: null,
+  remainingSec: 0,
+  startedAt: null,
+  timeAllowedMin: 75,
+  targetGrade: "",
+  autoSubmit: true,
+
+  centreNo: "50709",
+
+  candidateNo: null,         // 4 digits
+  candSurname: "",
+  candForenames: "",
+
+  selection: null,
+  answers: {},               // qid -> user answer (string)
+  mcqCorrectValue: {},       // qid -> correct radio value after shuffling
+  submitted: false
+};
+
+/* -----------------------------
+   Centre number controls
+--------------------------------*/
+function setCentre(no){
+  state.centreNo = String(no);
+  $("#centreNo").value = state.centreNo;
+  $("#centreTop").textContent = state.centreNo;
+}
+
+$("#btnEditCentre").addEventListener("click", () => {
+  const val = prompt("Enter centre number (digits only, e.g. 50709):", state.centreNo);
+  if(val === null) return;
+  const clean = String(val).replace(/\D/g,"").slice(0, 10);
+  if(clean.length < 5){
+    alert("Centre number must be digits only (at least 5 digits).");
+    return;
+  }
+  setCentre(clean);
+});
+
+$("#btnResetCentre").addEventListener("click", () => setCentre("50709"));
+
+/* -----------------------------
+   Candidate number 4 squares
+--------------------------------*/
+const digitIds = ["#candD1","#candD2","#candD3","#candD4"];
+
+function getCandidateNoFromSquares(){
+  const d = digitIds.map(id => ($(id).value || "").trim());
+  if(d.some(x => x.length !== 1 || !/^\d$/.test(x))) return "";
+  return d.join("");
+}
+
+function focusDigit(i){
+  const el = $(digitIds[i]);
+  if(el) el.focus();
+}
+
+function wireDigitSquares(){
+  digitIds.forEach((id, idx) => {
+    const el = $(id);
+
+    el.addEventListener("input", () => {
+      // keep digits only
+      el.value = (el.value || "").replace(/\D/g,"").slice(0,1);
+      if(el.value && idx < digitIds.length-1) focusDigit(idx+1);
+    });
+
+    el.addEventListener("keydown", (e) => {
+      if(e.key === "Backspace" && !el.value && idx > 0){
+        focusDigit(idx-1);
+      }
+      if(e.key === "ArrowLeft" && idx > 0){
+        e.preventDefault(); focusDigit(idx-1);
+      }
+      if(e.key === "ArrowRight" && idx < digitIds.length-1){
+        e.preventDefault(); focusDigit(idx+1);
+      }
+    });
+
+    el.addEventListener("paste", (e) => {
+      e.preventDefault();
+      const txt = (e.clipboardData || window.clipboardData).getData("text") || "";
+      const digits = txt.replace(/\D/g,"").slice(0,4).split("");
+      digits.forEach((ch, j) => {
+        const target = $(digitIds[j]);
+        if(target) target.value = ch;
+      });
+      // focus next empty
+      const joined = getCandidateNoFromSquares();
+      if(joined.length === 4) focusDigit(3);
+      else{
+        const firstEmpty = digitIds.findIndex(did => !$(did).value);
+        if(firstEmpty >= 0) focusDigit(firstEmpty);
+      }
+    });
+  });
+}
+wireDigitSquares();
+
+/* -----------------------------
+   Build paper (4 passages + 1 translation)
+--------------------------------*/
+function generateSelection(){
+  const f = PASSAGES.filter(p=>p.id.startsWith("F"));
+  const h = PASSAGES.filter(p=>p.id.startsWith("H"));
+  let passages;
+  do {
+    passages = [...pickRandom(f, 2), ...pickRandom(h, 2)];
+  } while(passages.every(p=>p.id.includes("-WP")) || passages.every(p=>!p.id.includes("-WP")));
+  const translation = pickRandom(TRANSLATIONS, 1)[0];
+  return { passages, translation };
+}
+function passageTheme(p){
+  return p.id.includes("-WP") ? "William Poops" : "Otono Team";
+}
+function passageLevel(p){
+  return p.id.startsWith("F") ? "Easier Higher Tier" : "Harder Higher Tier";
+}
+function selectionSummary(sel){
+  const p = sel.passages.map(x=>`#${x.id}`).join(", ");
+  return `Passages: ${p} • Translation: ${sel.translation.id}`;
+}
+
+/* -----------------------------
+   Rendering
+--------------------------------*/
+function setBadge(text, cls="badge"){
+  const b = $("#statusBadge");
+  b.className = cls;
+  b.textContent = text;
+}
+
+function renderHome(){
+  $("#homeBody").classList.remove("hide");
+  $("#testBody").classList.add("hide");
+  $("#resultsBody").classList.add("hide");
+  $("#sideTitle").textContent = "Otono grading";
+  $("#sideMeta").textContent = "Score → Default grade + Dynamic grade + Pass/Merit/Distinction.";
+  $("#sideBody").classList.remove("hide");
+  setBadge("Ready","badge");
+  $("#timerText").textContent = "--:--";
+}
+
+function renderResults(){
+  $("#homeBody").classList.add("hide");
+  $("#testBody").classList.add("hide");
+  $("#sideBody").classList.add("hide");
+  $("#resultsBody").classList.remove("hide");
+  $("#sideTitle").textContent = "Saved results";
+  $("#sideMeta").textContent = "Stored per candidate in this browser (localStorage).";
+  setBadge("Results","badge");
+  $("#timerText").textContent = "--:--";
+  drawResults();
+}
+
+function stopTimer(){
+  if(state.timer){
+    clearInterval(state.timer);
+    state.timer = null;
+  }
+}
+
+function startTimer(minutes){
+  stopTimer();
+  state.remainingSec = Math.max(1, Math.floor(minutes*60));
+  state.startedAt = Date.now();
+  state.timeAllowedMin = minutes;
+  state.attemptCentre = state.centreNo;
+  state.targetGrade = $("#targetGrade").value;
+  state.autoSubmit = $("#autoSubmit").value === "yes";
+  state.submitted = false;
+
+  const tick = () => {
+    if(state.submitted) return;
+    state.remainingSec = Math.max(0, Math.ceil((state.startedAt + minutes*60000 - Date.now())/1000));
+    const m = Math.floor(state.remainingSec/60);
+    const s = state.remainingSec%60;
+    $("#timerText").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+    if(state.remainingSec <= 0){
+      stopTimer();
+      if(state.autoSubmit) submitPaper(true);
+      else alert("Time is up. You can still submit manually.");
+    }
+  };
+
+  tick();
+  if(!state.submitted) state.timer = setInterval(tick, 1000);
+}
+
+function renderTest(){
+  $("#homeBody").classList.add("hide");
+  $("#testBody").classList.remove("hide");
+  $("#resultsBody").classList.add("hide");
+  $("#sideBody").classList.remove("hide");
+
+  const candNameLine = [
+    state.candSurname ? state.candSurname : "",
+    state.candForenames ? state.candForenames : ""
+  ].filter(Boolean).join(", ");
+
+  const cand = `${state.candidateNo}${candNameLine ? " • " + candNameLine : ""}`;
+  $("#kpiCandidate").textContent = cand;
+  $("#kpiPassages").textContent = state.selection.passages.map(p=>`#${p.id}`).join(" ");
+  $("#kpiTranslation").textContent = state.selection.translation.id;
+
+  const shuffleMode = $("#shuffleMode").value;
+  const paper = $("#paper");
+  paper.innerHTML = "";
+
+  // reset per-paper MCQ mapping
+  state.mcqCorrectValue = {};
+
+  const sel = state.selection;
+  const themes = sel.passages.map(p => `${p.title} (${passageTheme(p)}, ${passageLevel(p)})`);
+  const head = document.createElement("div");
+  head.className = "note";
+  head.innerHTML = `<strong>Selected content</strong><br/>` +
+    themes.map(t => `• ${escapeHtml(t)}`).join("<br/>") +
+    `<br/>• ${escapeHtml(sel.translation.title)} (${escapeHtml("English → French")})`;
+  paper.appendChild(head);
+
+  let allBlocks = [];
+
+  sel.passages.forEach(p => {
+    const block = document.createElement("div");
+    block.className = "card";
+    block.style.marginTop = "14px";
+
+    block.innerHTML = `
+      <div class="hd">
+        <div>
+          <h2>${escapeHtml(p.title)}</h2>
+          <div class="meta">${escapeHtml(passageTheme(p))} • ${escapeHtml(passageLevel(p))} • <strong>20 marks</strong></div>
+        </div>
+        <span class="badge">${escapeHtml("#"+p.id)}</span>
+      </div>
+      <div class="bd">
+        <div class="passage">${p.paras.map((paragraph,i)=>`<strong>[${i+1}]</strong> ${escapeHtml(paragraph)}`).join("<br/><br/>")}<br/><br/><span class="small"><strong>Vocabulaire:</strong> ${escapeHtml(p.vocab)}</span></div>
+        <div class="divider"></div>
+        <div class="small">MCQ/choice options are always shuffled. Paragraph references help you locate answers. Written answers are marked by meaning units.</div>
+        <div class="qs"></div>
+      </div>
+    `;
+
+    const qs = block.querySelector(".qs");
+    let qsList = p.questions.slice();
+    if(shuffleMode === "shuffleAll") qsList = shuffle(qsList);
+
+    qsList.forEach(q => {
+      const qWrap = document.createElement("div");
+      qWrap.className = "q";
+      qWrap.dataset.qid = q.id;
+
+      const markTag = `<span class="badge" title="Marks for this question">${q.marks} marks</span>`;
+      const instruction = q.type === "written"
+        ? `Answer in ${q.lang}. Write concise, direct answers.`
+        : q.type === "gap" ? "Complete each gap in English."
+        : q.type === "multi" ? `Select ${q.marks} statements. One mark per correct choice.`
+        : q.rows ? "Choose one answer for each statement."
+        : "Select one option.";
+
+      qWrap.innerHTML = `
+        <h3>[Paragraph ${escapeHtml(q.ref)}] ${escapeHtml(q.prompt)} ${markTag}</h3>
+        ${renderQuestion(q)}
+        <div class="small" style="margin-top:8px">${escapeHtml(instruction)}</div>
+      `;
+      qs.appendChild(qWrap);
+    });
+
+    allBlocks.push(block);
+  });
+
+  // Translation block
+  const t = sel.translation;
+  const tBlock = document.createElement("div");
+  tBlock.className = "card";
+  tBlock.style.marginTop = "14px";
+  tBlock.innerHTML = `
+    <div class="hd">
+      <div>
+        <h2>${escapeHtml(t.title)}</h2>
+        <div class="meta">${escapeHtml("English → French")} • <strong>20 marks</strong></div>
+      </div>
+      <span class="badge">TRANSLATION</span>
+    </div>
+    <div class="bd">
+      <div class="passage">Translate the following sentences into French.</div>
+      <div class="divider"></div>
+      ${t.questions.map((q,i)=>`
+        <div class="q" data-qid="${escapeHtml(q.id)}">
+          <h3>${i+1}. ${escapeHtml(q.prompt)} <span class="badge">${q.marks} marks</span></h3>
+          ${renderQuestion(q)}
+          <div class="small" style="margin-top:8px">Translate into French.</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+  allBlocks.push(tBlock);
+
+  allBlocks.forEach(b => paper.appendChild(b));
+
+  bindInputs();
+
+  const mins = parseInt($("#timeAllowed").value,10);
+  startTimer(mins);
+  state.submitted = false;
+
+  $("#markingBox").classList.add("hide");
+  $("#markingBox").innerHTML = "";
+  setBadge("In progress","badge warn");
+}
+
+function renderQuestion(q){
+  if(q.type === "choice" || q.type === "ab"){
+    const pre = q.type === "ab"
+      ? `<div><strong>A.</strong> ${escapeHtml(q.statements[0])}</div><div><strong>B.</strong> ${escapeHtml(q.statements[1])}</div>`
+      : "";
+    return pre + renderChoice(q, q.options.map(text=>({text})));
+  }
+
+  if(q.type === "multi"){
+    return `<div class="opts">${shuffle(q.options).map((text, idx)=>`
+      <label class="opt">
+        <input type="checkbox" data-qid="${escapeHtml(q.id)}" value="${escapeHtml(text)}" />
+        <div><div><strong>${String.fromCharCode(65+idx)}.</strong> ${escapeHtml(text)}</div></div>
+      </label>
+    `).join("")}</div>
+      <div class="small" id="count_${escapeHtml(q.id)}">0/${q.marks} selected</div>`;
+  }
+
+  if(q.rows){
+    const options = shuffle(q.options);
+    return q.rows.map((r,i)=>`
+      <label for="ans_${escapeHtml(q.id)}_${i}">${escapeHtml(r.label)} [1]</label>
+      <select id="ans_${escapeHtml(q.id)}_${i}" data-qid="${escapeHtml(q.id)}" data-index="${i}">
+        <option value="">Select an answer</option>
+        ${options.map(text=>`<option value="${escapeHtml(text)}">${escapeHtml(text)}</option>`).join("")}
+      </select>
+    `).join("");
+  }
+
+  return q.fields.map((f,i)=>{
+    const attrs = `id="ans_${escapeHtml(q.id)}_${i}" data-qid="${escapeHtml(q.id)}" data-index="${i}"`;
+    const label = `<label for="ans_${escapeHtml(q.id)}_${i}">${escapeHtml(f.label)} [${f.units.length}]</label>`;
+    return label + (q.type === "translation" || f.units.length > 1
+      ? `<textarea ${attrs} placeholder="${q.type==="translation"?"Type your French translation here...":"Write your answer here..."}"></textarea>`
+      : `<input type="text" ${attrs} placeholder="${q.lang==="French"?"Réponds en français...":"Write your answer here..."}"/>`);
+  }).join("");
+}
+
+function renderChoice(q, optionObjects){
+  const name = `ans_${q.id}`;
+  const shuffled = shuffle(optionObjects);
+  return `
+    <div class="opts">
+      ${shuffled.map((opt, idx) => `
+        <label class="opt">
+          <input type="radio" name="${escapeHtml(name)}" value="${escapeHtml(opt.text)}" />
+          <div><div><strong>${String.fromCharCode(65+idx)}.</strong> ${escapeHtml(opt.text)}</div></div>
+        </label>
+      `).join("")}
+    </div>
+  `;
+}
+
+function bindInputs(){
+  $$("#paper input[type='radio']").forEach(r => {
+    r.addEventListener("change", () => {
+      if(!state.submitted && r.checked) state.answers[r.name.replace("ans_","")] = r.value;
+    });
+  });
+
+  $$("#paper input[type='checkbox']").forEach(c => {
+    c.addEventListener("change", () => {
+      if(state.submitted) return;
+      const id = c.dataset.qid;
+      const q = state.selection.passages.flatMap(p=>p.questions).find(q=>q.id===id);
+      const boxes = $$("#paper input[type='checkbox']").filter(e=>e.dataset.qid===id);
+      let chosen = boxes.filter(e=>e.checked);
+      if(chosen.length>q.marks){c.checked=false;chosen=boxes.filter(e=>e.checked);}
+      state.answers[id] = chosen.map(x=>x.value);
+      boxes.forEach(x=>x.disabled=!x.checked && chosen.length>=q.marks);
+      $("#count_"+id).textContent = `${chosen.length}/${q.marks} selected`;
+    });
+  });
+
+  $$("#paper input[type='text'], #paper textarea, #paper select").forEach(t => {
+    const event = t.tagName === "SELECT" ? "change" : "input";
+    t.addEventListener(event, () => {
+      if(state.submitted) return;
+      const id=t.dataset.qid, index=Number(t.dataset.index);
+      if(!Array.isArray(state.answers[id])) state.answers[id]=[];
+      state.answers[id][index]=t.value;
+    });
+  });
+}
+
+function computeTotal(){
+  let total=0, breakdown=[];
+  const sections=[...state.selection.passages,state.selection.translation];
+  sections.forEach(section=>{
+    section.questions.forEach(q=>{
+      const res=markQuestion(q, state.answers[q.id]);
+      total+=res.score;
+      breakdown.push({...res, passageId:section.id});
+    });
+  });
+  return {total,max:100,breakdown};
+}
+
+
+/* -----------------------------
+   Submission + saving
+--------------------------------*/
+function submitPaper(fromAutoTimer=false){
+  if(state.submitted) return;
+
+  const elapsedMs = Math.max(0, (fromAutoTimer ? state.startedAt + state.timeAllowedMin*60000 : Date.now()) - state.startedAt);
+  const { total, max, breakdown } = computeTotal();
+
+  state.submitted = true;
+  stopTimer();
+
+  const grades = calculateGrades(total, elapsedMs, state.timeAllowedMin, state.targetGrade);
+  const pmd = passMeritDistinction(total);
+
+  const [badgeCls, badgeText] = badgeForScore(total);
+
+  const attempt = {
+    paper: "Otono French Reading (SAM) • Sample set 2",
+    centre: state.attemptCentre,
+    candidateNo: String(state.candidateNo),
+    candidateSurname: state.candSurname || "",
+    candidateForenames: state.candForenames || "",
+    submittedAt: nowISO(),
+    timeAllowedMin: state.timeAllowedMin,
+    targetGrade: state.targetGrade,
+    elapsedMs,
+    grades,
+    selectedPassages: state.selection.passages.map(p=>p.id),
+    selectedTranslation: state.selection.translation.id,
+    score: total,
+    maxScore: max,
+    defaultGrade: grades.defaultGrade,
+    dynamicGrade: grades.dynamicGrade,
+    outcome: pmd,
+    breakdown
+  };
+  addResult(attempt);
+
+  const nameLine = [attempt.candidateSurname, attempt.candidateForenames].filter(Boolean).join(", ");
+
+  const box = $("#markingBox");
+  box.classList.remove("hide");
+  box.className = "";
+  box.innerHTML = `
+    <div class="card">
+      <div class="hd">
+        <div>
+          <h2>✅ Marked${fromAutoTimer ? " (auto-submitted)" : ""}</h2>
+          <div class="meta">Saved to Results • Centre ${escapeHtml(attempt.centre)} • Candidate ${escapeHtml(attempt.candidateNo)}${nameLine ? " • " + escapeHtml(nameLine) : ""}</div>
+        </div>
+        <span class="${badgeCls}">${escapeHtml(badgeText)}</span>
+      </div>
+      <div class="bd">
+        <div class="kpi">
+          <div class="box"><div class="t">Score</div><div class="v">${attempt.score} / ${attempt.maxScore}</div></div>
+          <div class="box"><div class="t">Default grade</div><div class="v">${escapeHtml(attempt.defaultGrade)}</div></div>
+          <div class="box"><div class="t">Dynamic grade</div><div class="v">${escapeHtml(attempt.dynamicGrade)}</div></div>
+          <div class="box"><div class="t">Outcome</div><div class="v">${escapeHtml(attempt.outcome)}</div></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="note">
+          <strong>Marking notes</strong><br/>
+          • Choice questions are marked exactly; multi-selection, gap fill, matching and ordering award independent whole marks.<br/>
+          • Written and translation answers accept alternative expressions and minor spelling errors. Unrecognised wording may need review.<br/><br/>
+          <strong>Elapsed time:</strong> ${formatElapsed(attempt.elapsedMs)} • <strong>Target:</strong> ${escapeHtml(attempt.targetGrade || "Not specified")}<br/>
+          <strong>Time adjustment:</strong> ${grades.timeAdjustment} • <strong>Target adjustment:</strong> ${grades.targetAdjustment}<br/>
+          <strong>Grade boundaries (Default → Dynamic)</strong><br/>
+          ${grades.boundaries.map(b=>`${escapeHtml(b.grade)}: ${b.boundary} → ${b.dynamic}`).join("<br/>")}
+        </div>
+
+        <div class="divider"></div>
+
+        <button class="btn" id="btnShowBreakdown">Show question breakdown</button>
+        <div id="breakdown" class="hide" style="margin-top:12px"></div>
+
+        <div class="divider"></div>
+
+        <div class="note">
+          <strong>Translation model answer (for reference)</strong><br/>
+          ${state.selection.translation.questions.map((q,i)=>`${i+1}. ${escapeHtml(q.model)}`).join("<br/>")}
+        </div>
+      </div>
+    </div>
+  `;
+
+  $("#btnShowBreakdown").addEventListener("click", () => {
+    const bd = $("#breakdown");
+    bd.classList.toggle("hide");
+    if(!bd.classList.contains("hide")){
+      bd.innerHTML = breakdown.map(b => `
+        <div class="attempt">
+          <div class="top">
+            <div><strong>${escapeHtml(b.qid)}</strong> • ${escapeHtml(String(b.type))}</div>
+            <div><span class="badge">${b.score} / ${b.max}</span></div>
+          </div>
+          <div class="meta">
+            <div><strong>Prompt:</strong> ${escapeHtml(b.prompt)}</div>
+            <div><strong>Your answer:</strong> ${escapeHtml(Array.isArray(b.answer)?b.answer.map(x=>x||"—").join(" • "):b.answer||"—")}</div>
+            <div><strong>Marker:</strong><br/>${b.items.map(item=>`${item.hit?"✓":"○"} ${escapeHtml(item.label)}: ${escapeHtml(item.expected)} (${item.hit?item.points:0}/${item.points})${item.reason?" — "+escapeHtml(item.reason):""}`).join("<br/>")}</div>
+            ${b.needsReview?'<div class="small">Alternative wording may require review.</div>':""}
+          </div>
+        </div>
+      `).join("");
+    }
+  });
+
+  $$("#paper input, #paper textarea, #paper select").forEach(el=>el.disabled=true);
+  setBadge("Submitted","badge good");
+}
+
+/* -----------------------------
+   Results UI
+--------------------------------*/
+function formatElapsed(ms){
+  const sec = Math.max(0, Math.floor(ms/1000));
+  return `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;
+}
+
+function drawResults(){
+  const listEl = $("#resultsList");
+  const all = loadResults();
+  const filter = ($("#filterCandidate").value || "").replace(/\D/g,"").slice(0,4);
+
+  const filtered = filter ? all.filter(a => String(a.candidateNo) === String(filter)) : all;
+
+  if(filtered.length === 0){
+    listEl.innerHTML = `<div class="note">No stored attempts${filter ? " for this candidate" : ""} yet.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(a => {
+    const [cls, txt] = badgeForScore(a.score);
+    const nameLine = [a.candidateSurname, a.candidateForenames].filter(Boolean).join(", ");
+    return `
+      <div class="attempt">
+        <div class="top">
+          <div>
+            <strong>${escapeHtml(a.candidateNo)}</strong>${nameLine ? " • " + escapeHtml(nameLine) : ""}
+            <span class="badge" style="margin-left:8px">Centre ${escapeHtml(a.centre)}</span>
+          </div>
+          <div class="${cls}">${escapeHtml(txt)} • ${escapeHtml(String(a.score))}/100</div>
+        </div>
+        <div class="meta">
+          <div><strong>Date:</strong> ${escapeHtml(new Date(a.submittedAt).toLocaleString())}</div>
+          <div><strong>Selection:</strong> Passages ${escapeHtml(a.selectedPassages.join(", "))} • Translation ${escapeHtml(a.selectedTranslation)}</div>
+          <div><strong>Time spent:</strong> ${formatElapsed(a.elapsedMs)} • Target ${escapeHtml(a.targetGrade || "Not specified")}</div>
+          <div><strong>Grades:</strong> Default ${escapeHtml(a.defaultGrade)} • Dynamic ${escapeHtml(a.dynamicGrade)} • ${escapeHtml(a.outcome)}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function exportResults(){
+  const all = loadResults();
+  $("#exportText").textContent = JSON.stringify(all, null, 2);
+  $("#exportBox").classList.remove("hide");
+}
+
+function clearResults(){
+  if(!confirm("Clear ALL stored Otono French results on this browser?")) return;
+  localStorage.removeItem(STORE_KEY);
+  drawResults();
+  $("#exportBox").classList.add("hide");
+}
+
+/* -----------------------------
+   Buttons / navigation
+--------------------------------*/
+$("#btnHome").addEventListener("click", () => {
+  state.mode = "home";
+  renderHome();
+});
+
+$("#btnResults").addEventListener("click", () => {
+  state.mode = "results";
+  renderResults();
+});
+
+$("#btnPreview").addEventListener("click", () => {
+  const c = getCandidateNoFromSquares();
+  if(!c){
+    alert("Enter a candidate number first.");
+    return;
+  }
+  const sel = generateSelection();
+  const box = $("#previewBox");
+  box.classList.remove("hide");
+  box.innerHTML = `<strong>Preview (not started):</strong><br/>${escapeHtml(selectionSummary(sel))}<br/>` +
+    sel.passages.map(p => `• ${escapeHtml(p.title)} (${escapeHtml(passageTheme(p))})`).join("<br/>") +
+    `<br/>• ${escapeHtml(sel.translation.title)} (${escapeHtml("English → French")})`;
+});
+
+$("#btnStart").addEventListener("click", () => {
+  const c = getCandidateNoFromSquares();
+  if(!c){
+    alert("Candidate number is required.");
+    focusDigit(0);
+    return;
+  }
+
+  state.candidateNo = c;
+  state.candSurname = ($("#candSurname").value || "").trim();
+  state.candForenames = ($("#candForenames").value || "").trim();
+
+  state.selection = generateSelection();
+  state.answers = {};
+  renderTest();
+});
+
+$("#btnSubmit").addEventListener("click", () => submitPaper(false));
+
+$("#btnReset").addEventListener("click", () => {
+  if(!confirm("Reset this paper and generate a NEW random test? Your current answers will be lost.")) return;
+  stopTimer();
+  state.answers = {};
+  state.submitted = false;
+  state.selection = generateSelection();
+  renderTest();
+});
+
+/* Results filters & tabs */
+$("#filterCandidate").addEventListener("input", (e) => {
+  e.target.value = e.target.value.replace(/\D/g,"").slice(0,4);
+  drawResults();
+});
+
+$("#tabAll").addEventListener("click", () => {
+  $("#tabAll").classList.add("active");
+  $("#tabCandidate").classList.remove("active");
+  $("#filterCandidate").value = "";
+  drawResults();
+});
+
+$("#tabCandidate").addEventListener("click", () => {
+  $("#tabCandidate").classList.add("active");
+  $("#tabAll").classList.remove("active");
+  $("#filterCandidate").focus();
+});
+
+$("#btnExport").addEventListener("click", exportResults);
+$("#btnClear").addEventListener("click", clearResults);
+
+/* Initial */
+setCentre("50709");
+renderHome();
+
+/* -----------------------------
+   Anti-cheat / source protection
+   (as requested)
+--------------------------------*/
+const disabledKeys = ["u", "I"];
+const showAlert = e => {
+  e.preventDefault();
+  return alert("Hahaha, I challenge you, valiant soldier, to uproot the source codes yourself!!!");
+};
+document.addEventListener("contextmenu", e => { showAlert(e); });
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey && disabledKeys.includes(e.key)) || e.key === "F12") {
+    showAlert(e);
+  }
+});
+</script>
+
+</body>
+</html>

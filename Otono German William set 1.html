@@ -158,7 +158,7 @@
         <h1>🟣 Otono Deutsch — Paper 3 • Lesen • Sample Assessment Material • Sample set 2</h1>
         <div class="sub">
           Auto marking • 4 random passages × 20 + 1 translation × 20 = 100 • Centre:
-          <strong id="centreTop">50749</strong>
+          <strong id="centreTop">50709</strong>
         </div>
       </div>
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end">
@@ -186,9 +186,9 @@
           <div class="miniRow">
             <div>
               <label>Zentrumsnummer</label>
-              <input type="text" id="centreNo" value="50749" disabled />
+              <input type="text" id="centreNo" value="50709" disabled />
               <div class="small" style="margin-top:6px">
-                Default is <strong>50749</strong>. You can change it (optional) with the button.
+                Default is <strong>50709</strong>. You can change it (optional) with the button.
               </div>
             </div>
             <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap">
@@ -859,7 +859,7 @@ let state = {
   remainingSec: 0,
   startedAt: null,
 
-  centreNo: "50749",
+  centreNo: "50709",
 
   candidateNo: null,         // 4 digits
   candNachname: "",
@@ -881,7 +881,7 @@ function setCentre(no){
 }
 
 $("#btnEditCentre").addEventListener("click", () => {
-  const val = prompt("Enter centre number (digits only, e.g. 50749):", state.centreNo);
+  const val = prompt("Enter centre number (digits only, e.g. 50709):", state.centreNo);
   if(val === null) return;
   const clean = String(val).replace(/\D/g,"").slice(0, 10);
   if(clean.length < 5){
@@ -891,7 +891,7 @@ $("#btnEditCentre").addEventListener("click", () => {
   setCentre(clean);
 });
 
-$("#btnResetCentre").addEventListener("click", () => setCentre("50749"));
+$("#btnResetCentre").addEventListener("click", () => setCentre("50709"));
 
 /* -----------------------------
    Candidate number 4 squares
@@ -1595,7 +1595,7 @@ $("#btnExport").addEventListener("click", exportErgebnisse);
 $("#btnClear").addEventListener("click", clearErgebnisse);
 
 /* Initial */
-setCentre("50749");
+setCentre("50709");
 renderHome();
 
 /* -----------------------------
