@@ -777,16 +777,51 @@ function markQuestion(q,answer){
   res.needsReview=res.reviewable&&res.score<res.max&&Array.isArray(answer)&&answer.some(x=>String(x??"").trim());
   return res;
 }
-const DEFAULT_BOUNDARIES=Object.freeze([{grade:"10",boundary:100},{grade:"9",boundary:90},{grade:"8",boundary:80},{grade:"7",boundary:70},{grade:"6",boundary:60},{grade:"5",boundary:50},{grade:"4",boundary:40},{grade:"U",boundary:0}]);
-function calculateGrades(score,elapsedMs,allowedMin,target){
-  score=Math.max(0,Math.min(100,Math.round(Number(score)||0)));
-  const ratio=allowedMin>0?Math.max(0,elapsedMs)/(allowedMin*60000):null;
-  const timeAdjustment=score<60||ratio===null||ratio<=.25||ratio>.8?0:ratio<=.4?-3:ratio<=.6?-2:-1;
-  const targetAdjustment=["5","6","7","8","9"].includes(String(target))?Math.max(0,Number(target)-6):0;
-  const adj=timeAdjustment+targetAdjustment;
-  const boundaries=DEFAULT_BOUNDARIES.map(b=>({...b,dynamic:["5","6","7","8","9"].includes(b.grade)?b.boundary+adj:b.boundary}));
-  return {defaultGrade:boundaries.find(b=>score>=b.boundary).grade,dynamicGrade:boundaries.find(b=>score>=b.dynamic).grade,boundaries,ratio,timeAdjustment,targetAdjustment,adjustment:adj};
+const DEFAULT_BOUNDARIES=Object.freeze([{grade:"10",boundary:100},{grade:"9",boundary:92},{grade:"8",boundary:84},{grade:"7",boundary:69},{grade:"6",boundary:55},{grade:"5",boundary:43},{grade:"4",boundary:36},{grade:"U",boundary:0}]);
+
+function calculateGrades(score, elapsedMs, allowedMin, target) {
+  score = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
+
+  const ratio = allowedMin > 0
+    ? Math.max(0, elapsedMs) / (allowedMin * 60000)
+    : null;
+
+  const timeAdjustment =
+    ratio === null ? 0 :
+    ratio <= .10 ? 4 :
+    ratio <= .15 ? 3 :
+    ratio <= .20 ? 2 :
+    ratio <= .25 ? 1 :
+    score < 55 ? 0 :
+    ratio <= .40 ? -6 :
+    ratio <= .60 ? -4 :
+    ratio <= .80 ? -2 : 0;
+
+  const targetAdjustment =
+    ["5","6","7","8","9"].includes(String(target))
+      ? Math.max(0, Number(target) - 6)
+      : 0;
+
+  const adj = Math.min(4, timeAdjustment + targetAdjustment);
+
+  const boundaries = DEFAULT_BOUNDARIES.map(b => ({
+    ...b,
+    dynamic: ["5","6","7","8","9"].includes(b.grade)
+      ? b.boundary + adj
+      : b.boundary
+  }));
+
+  return {
+    defaultGrade: boundaries.find(b => score >= b.boundary).grade,
+    dynamicGrade: boundaries.find(b => score >= b.dynamic).grade,
+    boundaries,
+    ratio,
+    timeAdjustment,
+    targetAdjustment,
+    adjustment: adj
+  };
 }
+
 function validateBanks(){
   const ids=new Set();
   if(PASSAGES.length!==14||PASSAGES.filter(p=>p.id.startsWith("F")).length!==7||PASSAGES.filter(p=>p.id.startsWith("H")).length!==7)throw Error("Passage bank count");
